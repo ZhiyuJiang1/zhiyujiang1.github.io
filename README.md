@@ -1,6 +1,6 @@
 # Zhiyu Jiang Academic Website
 
-[Live website](https://zhiyujiang1.github.io/academicpages/) · Jekyll and Academic Pages on GitHub Pages
+[Live website](https://zhiyujiang1.github.io/) · Jekyll and Academic Pages on GitHub Pages
 
 | Path | What to edit |
 | --- | --- |
