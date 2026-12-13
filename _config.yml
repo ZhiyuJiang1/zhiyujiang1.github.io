@@ -4,8 +4,8 @@ title_separator          : "-"
 name                     : &name "Zhiyu Jiang"
 description              : &description "Academic website of Zhiyu Jiang, theoretical condensed matter physicist."
 url                      : https://zhiyujiang1.github.io
-baseurl                  : "/academicpages"
-repository               : "ZhiyuJiang1/academicpages"
+baseurl                  : ""
+repository               : "ZhiyuJiang1/zhiyujiang1.github.io"
 google_site_verification : "2uWi6nJ4hIXlcnuJTz7as8d0kajGyx-J7jeuQos5orQ"
 
 author:
