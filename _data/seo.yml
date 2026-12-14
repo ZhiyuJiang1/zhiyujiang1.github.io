@@ -1,6 +1,8 @@
+profile_names: ["Zhiyu Jiang", "姜治宇", "姜 治宇", "ジアン チウ"]
+
 en:
   title: Zhiyu Jiang | Quantum Physics | The University of Osaka
-  home: Zhiyu Jiang studies quantum many-body systems at QIQB, The University of Osaka. His research spans tensor networks, non-Hermitian topology and quantum walks.
+  home: Zhiyu Jiang studies quantum many-body systems with tensor networks at QIQB, The University of Osaka. His research also covers non-Hermitian topology and quantum walks.
   cv: Zhiyu Jiang’s research appointments, education and awards, including his PhD in Engineering from Hokkaido University.
   publications: Journal articles and preprints by Zhiyu Jiang on tensor networks, non-Hermitian systems and topological phases.
   talks: Conference talks and poster presentations by Zhiyu Jiang in quantum and condensed matter physics.
@@ -10,7 +12,7 @@ en:
   links: Links to Zhiyu Jiang’s research groups and academic institutions.
 ja:
   title: 姜 治宇（ジアン チウ）| 大阪大学 | 量子物理学
-  home: 大阪大学量子情報・量子生命研究センター（QIQB）特任研究員の姜 治宇（Zhiyu Jiang）。テンソルネットワークを用いた量子多体系の研究、非エルミート系のトポロジー、量子ウォークを専門としています。
+  home: 大阪大学量子情報・量子生命研究センター（QIQB）特任研究員、姜治宇（ジアン チウ）の研究紹介。テンソルネットワーク法による量子多体系の研究、非エルミート系のトポロジー、量子ウォークを専門としています。
   cv: 姜 治宇の研究歴、学歴、受賞歴。北海道大学で博士（工学）を取得し、現在は大阪大学QIQBに所属。
   publications: テンソルネットワーク、非エルミート系、トポロジカル相に関する姜 治宇の学術論文とプレプリント。
   talks: 姜 治宇の学会・研究会での口頭発表とポスター発表の一覧。
@@ -20,7 +22,7 @@ ja:
   links: 姜 治宇の研究に関連する大学、研究機関、研究グループのリンク集。
 zh:
   title: 姜治宇 | 大阪大学 | 量子物理学
-  home: 姜治宇（Zhiyu Jiang），大阪大学量子信息与量子生命研究中心（QIQB）特任研究员，主要研究量子多体系统的张量网络方法、非厄米拓扑和量子行走。
+  home: 姜治宇（Zhiyu Jiang），大阪大学量子信息与量子生命研究中心（QIQB）特任研究员，从事凝聚态理论研究，主要方向为量子多体系统的张量网络方法、非厄米拓扑与量子行走。
   cv: 姜治宇的研究经历、教育背景及获奖记录。毕业于北海道大学，获工学博士学位，现任职于大阪大学 QIQB。
   publications: 姜治宇在张量网络、非厄米系统和拓扑物相方面发表的期刊论文与预印本。
   talks: 姜治宇在学术会议和研讨会上的口头报告与海报展示记录。

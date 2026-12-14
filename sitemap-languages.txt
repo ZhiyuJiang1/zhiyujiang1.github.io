@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+{% assign localized = site.pages | sort: 'url' -%}
+{% for localized_page in localized -%}
+{% if localized_page.home or localized_page.section -%}
+{{ localized_page.url | absolute_url }}
+{% endif -%}
+{% endfor -%}

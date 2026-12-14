@@ -1,6 +1,7 @@
 {% assign profile_url = '/' | absolute_url %}
 {% assign institution = site.data.sections[page.language].links %}
 {% assign bio = site.data.i18n[page.language] %}
+{% assign names = site.data.seo.profile_names %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -14,7 +15,7 @@
     "@id": {{ profile_url | append: '#person' | jsonify }},
     "url": {{ profile_url | jsonify }},
     "name": {{ page.title | jsonify }},
-    "alternateName": [{% if page.language == 'en' %}"姜治宇"{% else %}{{ site.name | jsonify }}{% endif %}, "ジアン チウ"],
+    "alternateName": {{ names | where_exp: "name", "name != page.title" | jsonify }},
     "image": {{ site.author.avatar | prepend: '/images/' | absolute_url | uri_escape | jsonify }},
     "jobTitle": {{ bio.role | jsonify }},
     "worksFor": {
