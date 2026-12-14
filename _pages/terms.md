@@ -1,39 +1,45 @@
 ---
 permalink: /terms/
-title: "Terms and Privacy Policy"
-modified: 2016-06-06
+title: "Privacy · プライバシー · 隐私说明"
+modified: 2026-12-14
+description: "How this academic website uses optional Google Analytics cookies, how to change your choice and how GitHub Pages hosts the site."
 ---
 
-{% include base_path %}
-{% include toc %}
+[English](#en) · [日本語](#ja) · [中文](#zh)
 
-## Privacy Policy
+## English
+{: #en }
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+This academic website uses Google Analytics 4 to measure page views, page language, referral sources, approximate location, device information and clicks to external sites. Google uses first-party cookies to distinguish visits. In the European Economic Area, the UK and Switzerland, the site requests measurement without analytics cookies. Google still receives activity signals in those regions. Google Signals and ad personalization are disabled in the site tag.
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+Choose **Turn off analytics** in the footer to stop future measurement in this browser and clear this site’s GA4 cookies. You can turn analytics back on in the same place. Opting out does not affect access to the site. It does not erase earlier reports. Your preference and color theme are stored locally in your browser.
 
-### Log Files
+GitHub Pages hosts this site and logs IP addresses for security. Third-party resources such as MathJax and external links have their own privacy policies. Contact [Zhiyu Jiang](mailto:{{ site.author.email }}) with questions.
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+<section lang="ja" markdown="1">
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
+## 日本語
+{: #ja }
 
-All of this information is not linked to anything that is personally identifiable.
+Google Analytics 4 を利用し、閲覧ページ、表示言語、参照元、おおよその地域、端末情報、外部リンクのクリックなどを集計します。Google はファーストパーティ Cookie を使って訪問を区別します。欧州経済領域、英国、スイスでは解析用 Cookie を使わずに計測する設定ですが、閲覧に関する情報は Google に送信されます。サイトのタグでは Google シグナルと広告のパーソナライズを無効にしています。
 
-### Cookies and Web Beacons
+ページ下部の「アクセス解析をオフにする」（英語版では Turn off analytics）を選ぶと、このブラウザでの計測を停止し、当サイトの GA4 Cookie を削除します。オフにしてもすべてのページを閲覧でき、同じ場所で再びオンにできます。過去の集計結果は残ります。解析の設定と配色の選択はブラウザに保存されます。
 
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
+当サイトをホストする GitHub Pages はセキュリティのために IP アドレスを記録します。MathJax などの外部サービスやリンク先には各提供元のポリシーが適用されます。お問い合わせは[姜 治宇](mailto:{{ site.author.email }})までお願いします。
 
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
+</section>
 
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
+<section lang="zh-Hans" markdown="1">
 
-#### Google Analytics
+## 中文
+{: #zh }
 
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+本站使用 Google Analytics 4 统计浏览页面、页面语言、访问来源、大致地区、设备信息和外部链接点击等。Google 通过第一方 Cookie 区分访问。对于欧洲经济区、英国和瑞士的访客，本站默认禁用分析 Cookie，Google 仍会收到不带这些 Cookie 的访问数据。本站的统计代码关闭了 Google 信号和个性化广告。
+
+点击页脚的“关闭访问统计”（英文版为 Turn off analytics）后，本站会停止在当前浏览器中统计访问并清除本站的 GA4 Cookie，已经生成的历史报告会保留。关闭统计不影响浏览，也可在原处重新开启。统计偏好和配色选择保存在浏览器本地。
+
+本站由 GitHub Pages 托管。GitHub 出于安全目的记录 IP 地址。MathJax 等第三方资源及外部链接适用各自的隐私政策。如有疑问，可联系[姜治宇](mailto:{{ site.author.email }})。
+
+</section>
+
+[Google Privacy Policy](https://policies.google.com/privacy) · [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
