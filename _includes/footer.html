@@ -1,3 +1,11 @@
 {% include base_path %}
 
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} Zhiyu Jiang.</div>
+<div class="page__footer-copyright">
+  &copy; {{ site.time | date: '%Y' }} Zhiyu Jiang.
+  {% if site.analytics.provider == 'google-analytics-4' and page.analytics != false %}
+    <span class="site-privacy">
+      <a id="privacy-link" href="{{ '/terms/' | relative_url }}">Privacy</a>
+      <button type="button" id="analytics-choice" hidden></button>
+    </span>
+  {% endif %}
+</div>
