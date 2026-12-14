@@ -91,22 +91,8 @@
   }
 }
 
-.site-privacy {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: .8rem;
-  margin-inline-start: .7rem;
-  a, a:visited, button {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: .16em;
-  }
-  button {
-    cursor: pointer;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    font: inherit;
-  }
-  a:hover, button:hover { color: var(--ink); }
+.page__footer .site-privacy {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  &:hover { color: var(--ink); }
 }

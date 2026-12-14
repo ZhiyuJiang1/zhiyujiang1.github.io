@@ -8,18 +8,20 @@
     en: ['Privacy', 'Turn off analytics', 'Turn on analytics'],
     ja: ['プライバシー', 'アクセス解析をオフにする', 'アクセス解析をオンにする'],
     zh: ['隐私说明', '关闭访问统计', '开启访问统计']
-  }[language];
+  };
   const privacy = document.getElementById('privacy-link');
-  const toggle = document.getElementById('analytics-choice');
-  privacy.textContent = labels[0];
+  const toggles = document.querySelectorAll('[data-analytics-choice]');
+  privacy.textContent = labels[language][0];
   privacy.hash = language;
   const preference = 'site-analytics-disabled';
   const disabled = 'ga-disable-' + id;
   let started = false;
 
   function showChoice(off) {
-    toggle.textContent = labels[off ? 2 : 1];
-    toggle.hidden = false;
+    for (const toggle of toggles) {
+      toggle.textContent = labels[toggle.dataset.analyticsChoice][off ? 2 : 1];
+      toggle.hidden = false;
+    }
   }
 
   function stop() {
@@ -84,7 +86,7 @@
     start();
   }
 
-  toggle.addEventListener('click', function () {
+  function toggleChoice() {
     const off = !window[disabled];
     try {
       if (off) localStorage.setItem(preference, 'yes');
@@ -92,7 +94,9 @@
     } catch (_) { /* Respect the choice for this document. */ }
     if (off) stop();
     else start();
-  });
+  }
+
+  for (const toggle of toggles) toggle.addEventListener('click', toggleChoice);
   window.addEventListener('storage', function (event) {
     if (event.key === preference || event.key === null) syncChoice();
   });

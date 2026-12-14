@@ -151,3 +151,15 @@
     font-size: $type-size-7;
   }
 }
+
+[data-analytics-choice] {
+  padding: .5em .85em;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  color: var(--link);
+  background: var(--wash);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover { border-color: currentColor; }
+}
