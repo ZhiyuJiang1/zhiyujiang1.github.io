@@ -1,16 +1,41 @@
 {% assign lang = page.language | default: 'en' %}
 {% assign t = site.data.i18n[lang] %}
-<div class="affiliation">
+{% assign root = site.data.languages[lang].path %}
+{% assign article = site.publications | where: 'bibkey', 'Jiang2026Isometrization' | first %}
+{% assign ui = site.data.sections[lang] %}
+<div class="profile-opening">
+  <div class="profile-text">
+    <header>
+      <img class="headshot" src="{{ site.author.avatar | prepend: '/images/' | relative_url | uri_escape }}" width="100" height="100" alt="{{ page.title }}">
+      <div>
+        <h1>{% if lang == 'ja' %}{% include name-ja.html %}{% else %}{{ page.title }}{% endif %}{% if lang == 'en' %}, {% endif %}<span class="degree">{{ page.degree }}</span></h1>
+        <div class="affiliation">
 {% if lang == 'en' %}
   <span class="role">{{ t.role }}</span><span class="divider"> · </span><a href="https://qiqb.osaka-u.ac.jp/">{{ t.unit }}</a> · <a href="https://www.osaka-u.ac.jp/en">{{ t.school }}</a>
 {% else %}
   <a href="https://www.osaka-u.ac.jp/{% if lang == 'ja' %}ja{% else %}en{% endif %}">{{ t.school }}</a><a class="unit" href="https://qiqb.osaka-u.ac.jp/" title="{{ t.unit }}"><span class="unit-long">{{ t.unit }}</span><span class="unit-short"> · QIQB</span></a><span class="divider"> · </span><span class="role">{{ t.role }}</span>
 {% endif %}
+        </div>
+      </div>
+    </header>
+    {{ t.bio | markdownify }}
+    <div class="profile-links">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      <a href="{{ root | append: 'publications/' | relative_url }}">{{ ui.publications }} →</a>
+    </div>
+  </div>
+  <figure class="feature-paper">
+    <img src="{{ '/images/honeycomb.svg' | relative_url }}" width="520" height="304" alt="{% if lang == 'ja' %}ハニカム格子上のテンソルネットワークの模式図{% elsif lang == 'zh' %}蜂窝晶格上的张量网络示意图{% else %}Schematic tensor network on a honeycomb lattice{% endif %}">
+    <figcaption>
+      <a lang="en" href="{{ article.url | relative_url }}{% if lang != 'en' %}?lang={{ lang }}{% endif %}">{{ article.title }}</a>
+      <div lang="en">{{ article.excerpt }} · <a href="{{ article.paperurl }}">arXiv:{{ article.arxiv }}</a></div>
+    </figcaption>
+  </figure>
 </div>
 
-{{ t.bio }}
-
-## {{ t.research }}
+<div class="profile-columns">
+<div>
+<h2>{{ t.research }}</h2>
 
 <div class="research-topics">
 {% for entry in site.data.research %}
@@ -24,8 +49,12 @@
 {% endfor %}
 </div>
 
-## {{ t.latest }}
-
-{% include news-list.html compact=true %}
-
-[{{ t.all }} →]({{ site.data.languages[lang].path | append: 'news/' | relative_url }})
+</div>
+<aside>
+  <h2>{{ t.latest }}</h2>
+  {% include news-list.html compact=true %}
+  <a class="all-news" href="{{ root | append: 'news/' | relative_url }}">{{ t.all }} →</a>
+  <h2>{{ ui.contact }}</h2>
+  {% include author-profile.html contact_only=true %}
+</aside>
+</div>

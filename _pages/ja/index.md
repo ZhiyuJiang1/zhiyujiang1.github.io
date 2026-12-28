@@ -1,4 +1,5 @@
 ---
+layout: profile
 permalink: /ja/
 title: 姜 治宇
 degree: 博士（工学）
