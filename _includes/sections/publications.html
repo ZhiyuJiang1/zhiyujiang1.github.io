@@ -11,20 +11,6 @@
   {% endif %}
 {% endfor %}
 
-<h2>{% case lang %}{% when 'ja' %}博士論文{% when 'zh' %}博士学位论文{% else %}Doctoral Dissertation{% endcase %}</h2>
-<div class="records">
-  <article class="record" itemscope itemtype="https://schema.org/Thesis">
-    <h3 itemprop="headline"><a href="https://doi.org/10.14943/doctoral.k16337">Dual Symmetry Classification and Z₂ Point-gap Topology in Non-Hermitian Systems</a></h3>
-    <p class="paper-authors"><strong itemprop="author">Zhiyu Jiang</strong></p>
-    <p class="paper-source">{% case lang %}{% when 'ja' %}北海道大学、博士（工学）、2025年3月{% when 'zh' %}北海道大学，工学博士，2025 年 3 月{% else %}Ph.D. in Engineering, Hokkaido University (March 2025){% endcase %}</p>
-    <div class="paper-links">
-      <a href="https://doi.org/10.14943/doctoral.k16337">DOI</a>
-      <a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/94900/">HUSCAP</a>
-      <a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/94900/Zhiyu_Jiang.pdf">PDF</a>
-    </div>
-  </article>
-</div>
-
 {% if site.author.googlescholar %}
   <p><a href="{{ site.author.googlescholar }}">{{ ui.scholar }} →</a></p>
 {% endif %}
