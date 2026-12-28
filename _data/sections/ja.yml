@@ -49,6 +49,7 @@ experience_entries:
   period: 2021年10月 – 2022年3月
 education_entries:
 - title: 博士（工学）
+  dissertation: 博士論文
   organization: 北海道大学 大学院工学院 応用物理学専攻
   period: 2022年4月 – 2025年3月
 - title: 修士（理学）・理論物理学
@@ -60,7 +61,7 @@ education_entries:
 award_entries:
 - title: QuIST-VIII ポスター発表 第3位
   organization: QuIST-VIII 組織委員会
-  period: 2024年8月
+  period: 2024年8月7日
   id: awards-1
 - title: 北海道大学 EXEX 博士人材フェローシップ
   organization: 北海道大学

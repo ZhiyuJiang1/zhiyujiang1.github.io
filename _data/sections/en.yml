@@ -36,6 +36,7 @@ experience_entries:
   period: Oct 2021 – Mar 2022
 education_entries:
 - title: Ph.D. in Engineering (Applied Physics)
+  dissertation: Doctoral dissertation
   organization: Graduate School of Engineering, Hokkaido University
   period: Apr 2022 – Mar 2025
 - title: Master of Science in Theoretical Physics
@@ -47,7 +48,7 @@ education_entries:
 award_entries:
 - title: Third Prize in Poster Presentation at QuIST-VIII Conference
   organization: QuIST-VIII Organizing Committee
-  period: Aug 2024
+  period: 7 Aug 2024
   id: awards-1
 - title: Hokkaido University EXEX Doctoral Fellowship
   organization: Hokkaido University
