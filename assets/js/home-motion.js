@@ -40,7 +40,7 @@
     return tl;
   }
 
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', context => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const network = drawLattice();
     const caption = sheet.querySelector('.feature-paper figcaption');
     const intro = gsap.timeline({defaults: {ease: 'power3.out'}});
@@ -54,22 +54,35 @@
     replay.title = replay.getAttribute('aria-label');
     replay.addEventListener('click', play);
 
-    // Keep all text readable while the illustrations enter the viewport.
-    context.add('reveal', el => {
+    // Hand scroll reveals to the browser once, without per-frame style writes.
+    const reveals = new Set();
+    function animate(el, frames, duration) {
+      const animation = el.animate(frames, {
+        duration, easing: 'cubic-bezier(.165,.84,.44,1)'
+      });
+      reveals.add(animation);
+      animation.onfinish = animation.oncancel = () => reveals.delete(animation);
+    }
+    function reveal(el) {
       if (el === svg) return play();
+      if (!el.animate) return;
       const img = el.querySelector('img');
       if (img) {
-        gsap.from(img, {clipPath: 'inset(0% 0% 14% 0%)', opacity: .55,
-          duration: .78, ease: 'power3.out', clearProps: 'clipPath,opacity'});
+        animate(img, [
+          {clipPath: 'inset(0 0 14% 0)', opacity: .55},
+          {clipPath: 'inset(0 0 0% 0)', opacity: 1}
+        ], 780);
       }
-      gsap.from(el, {opacity: .62, y: img ? 16 : 8, duration: .64,
-        ease: 'power3.out', clearProps: 'opacity,transform'});
-    });
+      animate(el, [
+        {opacity: .62, transform: 'translateY(' + (img ? 16 : 8) + 'px)'},
+        {opacity: 1, transform: 'translateY(0)'}
+      ], 640);
+    }
     const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        context.reveal(entry.target);
+        reveal(entry.target);
       }
     }, {threshold: .12});
     if (returning) { intro.progress(1); network.progress(1); }
@@ -80,6 +93,7 @@
     }
     return () => {
       if (observer) observer.disconnect();
+      for (const animation of reveals) animation.cancel();
       replay.hidden = true;
       replay.removeEventListener('click', play);
     };
