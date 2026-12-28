@@ -67,8 +67,21 @@
 
     toggle.addEventListener('click', function() {
       var nextTheme = activeTheme() === 'dark' ? 'light' : 'dark';
-      setStoredTheme(nextTheme);
-      syncTheme();
+      function change() {
+        setStoredTheme(nextTheme);
+        syncTheme();
+      }
+      if (!document.startViewTransition || !document.body.classList.contains('home') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        change();
+        return;
+      }
+      var rect = toggle.getBoundingClientRect();
+      root.style.setProperty('--theme-x', (rect.left + rect.width / 2) + 'px');
+      root.style.setProperty('--theme-y', (rect.top + rect.height / 2) + 'px');
+      var transition = document.startViewTransition(change);
+      // Resizing can skip the animation without cancelling the theme change.
+      transition.ready.catch(function() {});
     });
   });
 

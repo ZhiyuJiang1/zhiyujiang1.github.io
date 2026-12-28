@@ -25,7 +25,14 @@
     </div>
   </div>
   <figure class="feature-paper">
-    <img src="{{ '/images/honeycomb.svg' | relative_url }}" width="520" height="304" alt="{% if lang == 'ja' %}ハニカム格子上のテンソルネットワークの模式図{% elsif lang == 'zh' %}蜂窝晶格上的张量网络示意图{% else %}Schematic tensor network on a honeycomb lattice{% endif %}">
+    <div class="lattice">
+      <div role="img" aria-label="{% if lang == 'ja' %}ハニカム格子上のテンソルネットワークの模式図{% elsif lang == 'zh' %}蜂窝晶格上的张量网络示意图{% else %}Schematic tensor network on a honeycomb lattice{% endif %}">{% include honeycomb.svg %}</div>
+      <button type="button" hidden aria-label="{% if lang == 'zh' %}重播张量网络动画{% elsif lang == 'ja' %}テンソルネットワークのアニメーションを再生{% else %}Replay tensor network animation{% endif %}">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 10a8 8 0 1 1 .4 5M4 4v6h6"/>
+        </svg>
+      </button>
+    </div>
     <figcaption>
       <a lang="en" href="{{ article.url | relative_url }}{% if lang != 'en' %}?lang={{ lang }}{% endif %}">{{ article.title }}</a>
       <div lang="en">{{ article.excerpt }} · <a href="{{ article.paperurl }}">arXiv:{{ article.arxiv }}</a></div>
