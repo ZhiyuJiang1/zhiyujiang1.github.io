@@ -42,7 +42,7 @@ body { line-height: 1.65; padding-bottom: 5rem; }
 }
 .masthead, .page__footer { animation: none; }
 .masthead__inner-wrap { padding-block: 0; }
-.masthead__menu--with-toggle { height: $masthead-height; }
+.masthead__menu--with-toggle { min-height: $masthead-height - 4px; }
 .masthead__menu-item--lg { padding: 0; }
 .greedy-nav {
   font-size: .94rem;

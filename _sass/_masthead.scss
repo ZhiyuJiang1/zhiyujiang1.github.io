@@ -3,10 +3,12 @@
    ========================================================================== */
 
 .masthead {
-  position: fixed;
+  // Reserve space in the document even when a preview resets body padding.
+  position: -webkit-sticky;
+  position: sticky;
   background: white;
   border-bottom: 1px solid $border-color;
-  height: $masthead-height;
+  min-height: $masthead-height;
   top: 0;
   width: 100%;
 
