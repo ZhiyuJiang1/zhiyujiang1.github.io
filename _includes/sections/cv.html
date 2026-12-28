@@ -9,6 +9,9 @@
       <div class="cv-item">
         <div class="cv-item__title">{{ item.title }}</div>
         <div>{{ item.organization }}</div>
+        {% if item.dissertation %}
+          <div><a href="https://doi.org/10.14943/doctoral.k16337">{{ item.dissertation }}</a></div>
+        {% endif %}
         <div class="cv-item__meta">{{ item.period }}</div>
       </div>
     {% endfor %}

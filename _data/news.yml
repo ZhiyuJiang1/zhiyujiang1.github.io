@@ -64,7 +64,6 @@ items:
     text_ja: "北海道大学 大学院工学研究院に学術研究員として着任しました。"
     text_zh: "入职北海道大学工学研究院，担任学术研究员。"
   - date: "2025.03.25"
-    url: https://doi.org/10.14943/doctoral.k16337
     text: "Received my Ph.D. in Engineering from Hokkaido University. My dissertation, “Dual Symmetry Classification and Z₂ Point-gap Topology in Non-Hermitian Systems,” is available through HUSCAP."
     text_ja: "北海道大学で博士（工学）の学位を取得しました。博士論文「Dual Symmetry Classification and Z₂ Point-gap Topology in Non-Hermitian Systems」は北海道大学学術成果コレクション（HUSCAP）で公開されています。"
     text_zh: "获北海道大学工学博士学位。博士论文《Dual Symmetry Classification and Z₂ Point-gap Topology in Non-Hermitian Systems》已收录于北海道大学学术成果库（HUSCAP）。"
@@ -73,7 +72,7 @@ items:
     text: "Our paper “Origin of robust Z₂ topological phases in stacked Hermitian systems: Non-Hermitian level repulsion” was published in Physical Review B."
     text_ja: "積層エルミート系における Z₂ トポロジカル相の頑健性と非エルミート系の準位反発に関する論文が Physical Review B に掲載されました。"
     text_zh: "关于堆叠厄米系统中 Z₂ 拓扑相的稳定性与非厄米能级排斥的论文发表于 Physical Review B。"
-  - date: "2024.08"
+  - date: "2024.08.07"
     url: /awards/awards-1/
     text: "Received third prize for my poster presentation at QuIST-VIII in Dalian, China."
     text_ja: "中国・大連で開催された QuIST-VIII のポスター発表で第3位を受賞しました。"
