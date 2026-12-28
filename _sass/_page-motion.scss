@@ -1,0 +1,41 @@
+// Keep the shared navigation and portrait independent of the outgoing text.
+@view-transition { navigation: auto; }
+.greedy-nav .visible-links a:has(.nav-rule):before { display: none; }
+.nav-rule {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 2px; background: var(--accent);
+}
+.hidden-links .nav-rule { display: none; }
+html[data-travel] {
+  --travel: 18px;
+  --depart: -12px;
+  &[data-travel="back"] { --travel: -18px; --depart: 12px; }
+  &[data-travel="language"] { --travel: 0px; --depart: 0px; }
+  .masthead { view-transition-name: header-bar; }
+  .visible-links .nav-rule { view-transition-name: underline; }
+  .headshot, .author__avatar { view-transition-name: portrait; }
+  .sidebar .author__content { view-transition-name: identity; }
+  .sidebar .author__urls-wrapper { view-transition-name: contact-panel; }
+  .page__footer { view-transition-name: site-footer; }
+  &::view-transition-group(*) {
+    animation-duration: .44s;
+    animation-timing-function: cubic-bezier(.22,.7,.25,1);
+  }
+  &::view-transition-old(root) { animation: page-out .22s ease-in both; }
+  &::view-transition-new(root) { animation: page-in .38s .06s cubic-bezier(.18,.7,.18,1) both; }
+  &::view-transition-group(header-bar) { z-index: 10; }
+  &::view-transition-group(underline) { z-index: 11; }
+  &::view-transition-group(paper-title) { z-index: 3; }
+  &::view-transition-group(portrait) { z-index: 4; }
+  @media(max-width: 760px) {
+    &::view-transition-group(*) { animation-duration: .32s; }
+    &::view-transition-new(root) { animation-duration: .27s; }
+    &::view-transition-old(root) { animation-duration: .16s; }
+  }
+}
+@keyframes page-out { to { opacity: 0; transform: translateX(var(--depart)); } }
+@keyframes page-in { from { opacity: 0; transform: translateX(var(--travel)); } }
+@media(prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html::view-transition-group(*), html::view-transition-old(*), html::view-transition-new(*) { animation: none !important; }
+}

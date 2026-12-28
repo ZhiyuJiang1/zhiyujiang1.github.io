@@ -43,7 +43,8 @@
   const labels = {
     {% for entry in site.data.languages %}
       {% unless entry[0] == 'en' %}
-        {% assign ui = site.data.sections[entry[0]] %}
+        {% assign code = entry[0] %}
+        {% assign ui = site.data.sections[code] %}
         "{{ entry[0] }}": {
           previous: {{ ui.previous | jsonify }}, next: {{ ui.next | jsonify }},
           share: {{ ui.share | jsonify }}, info: {{ ui.more_info | jsonify }},

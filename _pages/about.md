@@ -1,4 +1,5 @@
 ---
+layout: profile
 permalink: /
 title: Zhiyu Jiang
 degree: PhD

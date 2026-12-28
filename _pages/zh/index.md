@@ -1,4 +1,5 @@
 ---
+layout: profile
 permalink: /zh/
 title: 姜治宇
 degree: 工学博士

@@ -10,6 +10,7 @@
 
 <div class="author" itemscope itemtype="http://schema.org/Person">
 
+  {% unless include.contact_only %}
   <a class="author__avatar" href="{{ home_url | relative_url }}">
     {% if author.avatar contains "://" %}
       <img src="{{ author.avatar }}" alt="{{ profile.person | default: author.name }}">
@@ -33,6 +34,7 @@
     {% endif %}
   </div>
 
+  {% endunless %}
   <div class="author__urls-wrapper">
     {% unless page.home %}<button type="button" aria-expanded="false" aria-controls="contact-links">{{ profile.contact }}</button>{% endunless %}
     <ul class="author__urls social-icons" id="contact-links">

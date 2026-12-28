@@ -8,6 +8,8 @@ layout: compress
 <html lang="{{ site.data.languages[page.language].code | default: 'en' }}" class="no-js">
   <head>
     {% include head.html %}
+    <script defer src="{{ '/assets/js/vendor/gsap-3.15.1.min.js' | relative_url }}"></script>
+    <script defer blocking="render" src="{{ '/assets/js/page-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     {% include head/custom.html %}
   </head>
 
