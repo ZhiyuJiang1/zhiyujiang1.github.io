@@ -9,7 +9,7 @@
     <li>
       <time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}</time>
       <span>
-        {% if item.url %}<a href="{{ item.url | relative_url }}{{ news_suffix }}">{% endif %}
+        {% if item.url %}<a href="{{ item.url | relative_url }}{% unless item.url contains '://' %}{{ news_suffix }}{% endunless %}">{% endif %}
         {% if include.compact and item.summary %}{{ item[summary_key] | default: item.summary }}{% else %}{{ item[text_key] | default: item.text }}{% endif %}
         {% if item.url %}</a>{% endif %}
       </span>
