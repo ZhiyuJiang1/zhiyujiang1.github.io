@@ -1,5 +1,5 @@
-// The multilingual landing page
-.home {
+// Shared palette and multilingual landing page
+body {
   --paper: #fcfbf7;
   --ink: #122e35;
   --text: #283e42;
@@ -14,7 +14,7 @@
   .masthead__inner-wrap, .page__footer footer { max-width: 74rem; }
   .greedy-nav .visible-links a[aria-current]:before { background: var(--accent); }
 }
-html[data-theme="dark"] .home {
+html[data-theme="dark"] body {
   --paper: #0f1c24;
   --ink: #f7f4eb;
   --text: #dbe6e6;
@@ -132,8 +132,8 @@ body.home, .home #main.profile-sheet *, .home .masthead * {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has(body.home)::view-transition-old(root) { animation: none; opacity: 1; }
-  html:has(body.home)::view-transition-new(root) {
+  html.theme-changing::view-transition-old(root) { animation: none; opacity: 1; }
+  html.theme-changing::view-transition-new(root) {
     animation: reveal-palette .5s cubic-bezier(.4,0,.2,1) both;
     mix-blend-mode: normal;
   }

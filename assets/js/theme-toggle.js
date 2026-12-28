@@ -71,7 +71,7 @@
         setStoredTheme(nextTheme);
         syncTheme();
       }
-      if (!document.startViewTransition || !document.body.classList.contains('home') ||
+      if (!document.startViewTransition ||
           window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         change();
         return;
@@ -79,7 +79,9 @@
       var rect = toggle.getBoundingClientRect();
       root.style.setProperty('--theme-x', (rect.left + rect.width / 2) + 'px');
       root.style.setProperty('--theme-y', (rect.top + rect.height / 2) + 'px');
+      root.classList.add('theme-changing');
       var transition = document.startViewTransition(change);
+      transition.finished.finally(function() { root.classList.remove('theme-changing'); });
       // Resizing can skip the animation without cancelling the theme change.
       transition.ready.catch(function() {});
     });

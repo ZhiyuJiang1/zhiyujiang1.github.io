@@ -5,10 +5,11 @@
   const svg = sheet.querySelector('.lattice [role="img"] svg');
   const replay = sheet.querySelector('.lattice button');
   const all = selector => Array.from(sheet.querySelectorAll(selector));
-  const localeChange = document.referrer && new URL(document.referrer).origin === location.origin &&
-    Array.from(document.querySelectorAll('.languages a')).some(a => a.href === document.referrer);
   const navigation = performance.getEntriesByType('navigation')[0];
-  const returning = sheet.hasAttribute('data-language-switch') || localeChange || (navigation && navigation.type === 'back_forward');
+  const internal = navigation && navigation.type === 'navigate' && document.referrer &&
+    new URL(document.referrer).origin === location.origin;
+  const returning = sheet.hasAttribute('data-language-switch') || internal ||
+    document.documentElement.hasAttribute('data-travel') || (navigation && navigation.type === 'back_forward');
 
   // Order the lattice by shell in its projected coordinate system.
   // These are illustration timings, not physical time or solver steps.
@@ -71,7 +72,7 @@
         context.reveal(entry.target);
       }
     }, {threshold: .12});
-    if (returning) network.progress(1);
+    if (returning) { intro.progress(1); network.progress(1); }
     else if (observer) observer.observe(svg);
     else play();
     if (observer && !returning) {
